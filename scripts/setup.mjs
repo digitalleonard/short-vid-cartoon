@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+// Install what the studio needs: npm packages, the render browser, and a private Python environment. Safe to run again.
+// setup.mjs --to FOLDER first copies a fresh studio there (used by the installed skill).
+import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { spawnSync } from "node:child_process"; import { fileURLToPath } from "node:url";
+let root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."); const src = root, win = process.platform === "win32", i = process.argv.indexOf("--to");
+const run = (c, a, o = {}) => spawnSync(c, a, { cwd: root, stdio: "inherit", shell: win, ...o }).status === 0, can = (c, a) => spawnSync(c, a, { stdio: "ignore", shell: win }).status === 0, die = (m) => { console.error("\nERROR  " + m); process.exit(1); };
+if (+process.versions.node.split(".")[0] < 20) die("Node 20 or newer is needed: https://nodejs.org");
+if (i > 0) { const to = path.resolve((process.argv[i + 1] ?? die("--to needs a folder")).replace(/^~(?=$|\/)/, os.homedir())); if (fs.existsSync(to) && fs.readdirSync(to).length) die(`${to} already exists and is not empty. Nothing was changed.`); fs.cpSync(src, to, { recursive: true, filter: (f) => !["node_modules", ".venv", "out"].includes(path.relative(src, f).split(path.sep)[0]) }); root = to; console.log("Studio copied to " + to); const skill = path.join(src, ".."); if (fs.existsSync(path.join(skill, "SKILL.md"))) fs.writeFileSync(path.join(skill, "studio_path.txt"), to + "\n"); }
+if (!can("ffmpeg", ["-version"]) || !can("ffprobe", ["-version"])) console.log("NOTE  ffmpeg is missing. Mac: brew install ffmpeg. Ubuntu: sudo apt install ffmpeg. Windows: winget install ffmpeg");
+console.log("\n1/3  npm packages"); if (!run("npm", ["ci", "--no-audit", "--no-fund"])) die("npm could not install the packages. Check the internet connection and try again.");
+console.log("\n2/3  Render browser"); if (!run("npx", ["remotion", "browser", "ensure"])) die("The render browser could not be downloaded.");
+console.log("\n3/3  Python tools"); const bin = path.join(root, ".venv", win ? "Scripts/python.exe" : "bin/python"), req = path.join(root, "requirements.txt");
+if (can("uv", ["--version"])) { if (!fs.existsSync(bin) && !run("uv", ["venv", "--python", "3.12", ".venv"])) die("uv could not create the Python environment."); if (!run("uv", ["pip", "install", "--python", bin, "-r", req])) die("Python packages could not be installed."); }
+else { if (!fs.existsSync(bin)) { const py = ["python3.12", "python3.13", "python3.11", "python3.10", "python3", "python"].find((p) => can(p, ["-c", "import sys; sys.exit(not ((3,10) <= sys.version_info[:2] <= (3,13)))"])); if (!py) die("Python 3.10 to 3.13 is needed: https://www.python.org/downloads"); if (!run(py, ["-m", "venv", ".venv"])) die("Could not create the Python environment."); } if (!run(bin, ["-m", "pip", "install", "-q", "-r", req])) die("Python packages could not be installed."); }
+console.log(); process.exit(spawnSync(process.execPath, [path.join(root, "scripts/svc.mjs"), "doctor"], { cwd: root, stdio: "inherit" }).status ?? 1);

@@ -1,0 +1,72 @@
+{
+  "id": "tobis_last_mango",
+  "title": "Tobi's Last Mango",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 7,
+  "captions": "none",
+  "scenes": [
+    "s1_last_mango",
+    "s2_buried",
+    "s3_laughed",
+    "s4_leaf",
+    "s5_orchard",
+    "s6_shop",
+    "s7_last_again"
+  ],
+  "dialogue": [
+    {
+      "speaker": "grandpa_bayo",
+      "words": [
+        5,
+        7
+      ]
+    },
+    {
+      "speaker": "ife",
+      "words": [
+        60,
+        63
+      ]
+    },
+    {
+      "speaker": "tobi_grown",
+      "words": [
+        64,
+        66
+      ]
+    }
+  ],
+  "music": {
+    "mood": "afro"
+  },
+  "placeholder_voices": {
+    "narrator": {
+      "voice": "Samantha",
+      "rate": 172
+    },
+    "grandpa_bayo": {
+      "voice": "Rishi",
+      "rate": 180,
+      "pitch": 0.86
+    },
+    "ife": {
+      "voice": "Tessa",
+      "rate": 165,
+      "pitch": 1.22
+    },
+    "tobi_grown": {
+      "voice": "Daniel",
+      "rate": 165,
+      "pitch": 0.97
+    }
+  },
+  "placeholder_gap": 0.26,
+  "approvals": {},
+  "audio": {
+    "voice": "voice.wav",
+    "placeholder": true,
+    "original": "placeholder.wav"
+  }
+}

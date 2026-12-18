@@ -1,0 +1,107 @@
+{
+  "id": "s6_shop",
+  "title": "Same village",
+  "purpose": "Irony: the people who laughed are now buying.",
+  "visual": "Behind the counter, Tobi serves Grandpa Bayo, who puts a hand on his heart.",
+  "words": [
+    41,
+    48
+  ],
+  "environment": "fruit_shop",
+  "transition": {
+    "type": "slide",
+    "dur": 0.4
+  },
+  "cast": [
+    {
+      "character": "tobi_grown",
+      "start": "behind_counter",
+      "emotion": "happy",
+      "emotions": [
+        {
+          "at": "village",
+          "emotion": "smug"
+        }
+      ],
+      "actions": [
+        {
+          "do": "present",
+          "target": "grandpa_bayo",
+          "at": 0.1,
+          "dur": 1.2
+        },
+        {
+          "do": "thumbs_up",
+          "at": "same",
+          "dur": 1.4
+        }
+      ]
+    },
+    {
+      "character": "grandpa_bayo",
+      "start": "counter",
+      "face": "tobi_grown",
+      "emotion": "surprised",
+      "emotions": [
+        {
+          "at": "same",
+          "emotion": "love"
+        }
+      ],
+      "actions": [
+        {
+          "do": "nod",
+          "at": "sells",
+          "dur": 1
+        },
+        {
+          "do": "heart",
+          "at": "same",
+          "dur": 1.5
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "fruit",
+      "prop": "fruit_basket",
+      "on": "counter"
+    }
+  ],
+  "shots": [
+    {
+      "type": "wide",
+      "on": [
+        "tobi_grown",
+        "grandpa_bayo"
+      ],
+      "move": "push_in"
+    },
+    {
+      "type": "medium",
+      "on": "tobi_grown",
+      "at": "same",
+      "move": "push_in",
+      "angle": -28
+    }
+  ],
+  "fx": [
+    {
+      "type": "coins",
+      "at": "sells",
+      "on": "fruit",
+      "dur": 1.4
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "room",
+      "at": 0
+    },
+    {
+      "sound": "cash_register",
+      "at": "sells"
+    }
+  ]
+}

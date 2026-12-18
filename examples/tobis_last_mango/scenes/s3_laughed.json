@@ -1,0 +1,165 @@
+{
+  "id": "s3_laughed",
+  "title": "Watering dirt",
+  "purpose": "Struggle: patience looks foolish.",
+  "visual": "Tobi waters bare soil while Mama Ada and Farmer Joe laugh and point behind him.",
+  "words": [
+    16,
+    25
+  ],
+  "environment": "plot",
+  "light": "morning",
+  "transition": {
+    "type": "crossfade",
+    "dur": 0.4
+  },
+  "cast": [
+    {
+      "character": "tobi",
+      "start": {
+        "x": -0.35,
+        "z": 0.5
+      },
+      "face": {
+        "x": 0.4,
+        "z": 0.9
+      },
+      "emotion": "determined",
+      "emotions": [
+        {
+          "at": "laughed-0.2",
+          "emotion": "sad"
+        }
+      ],
+      "actions": [
+        {
+          "do": "look",
+          "target": {
+            "x": 0.2,
+            "z": 0.9,
+            "y": 0
+          },
+          "at": 0
+        },
+        {
+          "do": "pour",
+          "prop": "can",
+          "at": 0.35,
+          "until": "whole"
+        },
+        {
+          "do": "look",
+          "target": "mama_ada",
+          "at": "laughed"
+        }
+      ]
+    },
+    {
+      "character": "mama_ada",
+      "start": {
+        "x": -0.6,
+        "z": -1.15
+      },
+      "face": "tobi",
+      "emotion": "smug",
+      "emotions": [
+        {
+          "at": "the",
+          "emotion": "laughing"
+        }
+      ],
+      "actions": [
+        {
+          "do": "hands_on_hips",
+          "at": 0,
+          "dur": 1.4
+        },
+        {
+          "do": "shake_head",
+          "at": 1.4,
+          "dur": 1.1
+        },
+        {
+          "do": "laugh",
+          "at": "whole",
+          "until": "end"
+        }
+      ]
+    },
+    {
+      "character": "farmer_joe",
+      "start": {
+        "x": 0.5,
+        "z": -1.15
+      },
+      "face": "tobi",
+      "emotion": "confused",
+      "emotions": [
+        {
+          "at": "the",
+          "emotion": "laughing"
+        }
+      ],
+      "actions": [
+        {
+          "do": "shake_head",
+          "at": 0.6,
+          "dur": 1.2
+        },
+        {
+          "do": "point",
+          "target": "tobi",
+          "at": "whole",
+          "until": "end"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "can",
+      "prop": "watering_can",
+      "held_by": "tobi"
+    }
+  ],
+  "shots": [
+    {
+      "type": "full",
+      "on": "tobi",
+      "move": "push_in"
+    },
+    {
+      "type": "wide",
+      "on": [
+        "tobi",
+        "mama_ada",
+        "farmer_joe"
+      ],
+      "at": "the-0.1",
+      "move": "push_in"
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "pour",
+      "at": 0.3
+    },
+    {
+      "sound": "pour",
+      "at": "watered"
+    },
+    {
+      "sound": "laugh",
+      "at": "laughed-0.2",
+      "gain": -3
+    }
+  ],
+  "fx": [
+    {
+      "type": "water",
+      "on": "can",
+      "at": 0.7,
+      "until": "the"
+    }
+  ]
+}

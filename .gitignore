@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+out/
+public/
+__pycache__/
+*.pyc
+.DS_Store
+shorts/*
+!shorts/.gitkeep
+examples/*/output/
+examples/*/audio/*.wav
+examples/*/audio/*.aiff
+examples/*/checks/
+examples/*/audio/mix_report.json

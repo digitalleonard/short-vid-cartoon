@@ -1,0 +1,18 @@
+{
+  "id": "market_street",
+  "preset": "market",
+  "light": "morning",
+  "seed": 2,
+  "extras": [
+    {
+      "prop": "fruit_basket",
+      "x": 1.5,
+      "z": -0.6
+    },
+    {
+      "prop": "umbrella",
+      "x": -2.4,
+      "z": -1.2
+    }
+  ]
+}

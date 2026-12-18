@@ -1,0 +1,109 @@
+{
+  "id": "s1_last_mango",
+  "title": "One mango left",
+  "purpose": "Hook: he has one mango and an elder says what everyone would say.",
+  "visual": "Tobi stares at the mango in his hands. Grandpa Bayo leans in and points.",
+  "words": [
+    0,
+    7
+  ],
+  "environment": "village",
+  "cast": [
+    {
+      "character": "tobi",
+      "start": "left",
+      "face": "camera",
+      "emotion": "worried",
+      "emotions": [
+        {
+          "at": "mango",
+          "emotion": "love"
+        },
+        {
+          "at": "just",
+          "emotion": "surprised"
+        }
+      ],
+      "actions": [
+        {
+          "do": "look",
+          "target": "mango",
+          "at": 0
+        },
+        {
+          "do": "look",
+          "target": "grandpa_bayo",
+          "at": "just-0.2"
+        },
+        {
+          "do": "turn",
+          "to": "grandpa_bayo",
+          "at": "just-0.1"
+        }
+      ]
+    },
+    {
+      "character": "grandpa_bayo",
+      "start": "right",
+      "face": "tobi",
+      "emotion": "neutral",
+      "emotions": [
+        {
+          "at": "left",
+          "emotion": "angry"
+        }
+      ],
+      "actions": [
+        {
+          "do": "hands_on_hips",
+          "at": 0,
+          "until": "left"
+        },
+        {
+          "do": "point",
+          "target": "mango",
+          "at": "just-0.15",
+          "dur": 1.3
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "mango",
+      "prop": "mango",
+      "held_by": "tobi"
+    }
+  ],
+  "shots": [
+    {
+      "type": "medium",
+      "on": "tobi",
+      "move": "push_in"
+    },
+    {
+      "type": "full",
+      "on": [
+        "tobi",
+        "grandpa_bayo"
+      ],
+      "at": "just-0.15",
+      "move": "push_in"
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "birds",
+      "at": 0
+    },
+    {
+      "sound": "pop",
+      "at": 0.1
+    },
+    {
+      "sound": "bonk",
+      "at": "just-0.1",
+      "gain": -6
+    }
+  ]
+}

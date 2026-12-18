@@ -1,0 +1,84 @@
+{
+  "id": "s5_orchard",
+  "title": "A hundred trees",
+  "purpose": "Payoff: patience multiplied.",
+  "visual": "The camera rises over an orchard as grown Tobi spreads his arms.",
+  "words": [
+    33,
+    40
+  ],
+  "environment": "orchard",
+  "transition": {
+    "type": "iris",
+    "dur": 0.5
+  },
+  "cast": [
+    {
+      "character": "tobi_grown",
+      "start": {
+        "x": -1.2,
+        "z": -0.3
+      },
+      "face": "right",
+      "emotion": "proud",
+      "emotions": [
+        {
+          "at": "hundred",
+          "emotion": "excited"
+        }
+      ],
+      "actions": [
+        {
+          "do": "walk",
+          "to": "center",
+          "at": 0
+        },
+        {
+          "do": "turn",
+          "to": "camera",
+          "at": "seed+0.3"
+        },
+        {
+          "do": "cheer",
+          "at": "hundred",
+          "dur": 1.2
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "type": "full",
+      "on": "tobi_grown",
+      "move": "track"
+    },
+    {
+      "type": "wide",
+      "on": "tobi_grown",
+      "at": "became",
+      "move": "crane_up"
+    }
+  ],
+  "fx": [
+    {
+      "type": "leaves",
+      "at": 0,
+      "dur": 4
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "birds",
+      "at": 0
+    },
+    {
+      "sound": "whoosh",
+      "at": "became"
+    },
+    {
+      "sound": "tada",
+      "at": "trees",
+      "gain": -5
+    }
+  ]
+}

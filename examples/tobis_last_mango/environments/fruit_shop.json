@@ -1,0 +1,7 @@
+{
+  "id": "fruit_shop",
+  "preset": "shop",
+  "light": "interior_day",
+  "seed": 4,
+  "sign": "MANGOES"
+}

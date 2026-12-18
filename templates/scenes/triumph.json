@@ -1,0 +1,57 @@
+{
+  "id": "triumph",
+  "title": "",
+  "purpose": "",
+  "visual": "",
+  "words": [
+    0,
+    0
+  ],
+  "environment": "PLACE",
+  "cast": [
+    {
+      "character": "CHARACTER_A",
+      "start": "center",
+      "face": "camera",
+      "emotion": "proud",
+      "emotions": [
+        {
+          "at": 0.8,
+          "emotion": "excited"
+        }
+      ],
+      "actions": [
+        {
+          "do": "cheer",
+          "at": 0.8,
+          "until": "end"
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "type": "wide",
+      "on": "CHARACTER_A",
+      "move": "crane_up"
+    }
+  ],
+  "fx": [
+    {
+      "type": "confetti",
+      "at": 0.8,
+      "on": "CHARACTER_A",
+      "dur": 2
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "tada",
+      "at": 0.8
+    },
+    {
+      "sound": "cheer",
+      "at": 1
+    }
+  ]
+}

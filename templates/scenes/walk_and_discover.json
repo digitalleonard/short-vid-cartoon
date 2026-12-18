@@ -1,0 +1,82 @@
+{
+  "id": "walk_and_discover",
+  "title": "",
+  "purpose": "",
+  "visual": "",
+  "words": [
+    0,
+    0
+  ],
+  "environment": "PLACE",
+  "cast": [
+    {
+      "character": "CHARACTER_A",
+      "start": {
+        "x": -1.4,
+        "z": 0
+      },
+      "face": {
+        "x": 1,
+        "z": 0
+      },
+      "emotion": "neutral",
+      "emotions": [
+        {
+          "at": "end-1.2",
+          "emotion": "surprised"
+        }
+      ],
+      "actions": [
+        {
+          "do": "walk",
+          "to": "thing",
+          "at": 0
+        },
+        {
+          "do": "kneel",
+          "at": "end-1.9"
+        },
+        {
+          "do": "pick_up",
+          "prop": "thing",
+          "at": "end-1.2"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "thing",
+      "prop": "coin",
+      "x": 0.3,
+      "z": 0.15
+    }
+  ],
+  "shots": [
+    {
+      "type": "full",
+      "on": "CHARACTER_A",
+      "move": "track"
+    },
+    {
+      "type": "medium",
+      "on": "CHARACTER_A",
+      "at": "end-1.2",
+      "move": "push_in"
+    }
+  ],
+  "fx": [
+    {
+      "type": "sparkle",
+      "at": "end-0.7",
+      "on": "thing",
+      "dur": 0.7
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "ding",
+      "at": "end-0.7"
+    }
+  ]
+}

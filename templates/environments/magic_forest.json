@@ -1,0 +1,13 @@
+{
+  "id": "magic_forest",
+  "preset": "enchanted",
+  "light": "fantasy",
+  "seed": 4,
+  "extras": [
+    {
+      "prop": "crystal",
+      "x": -1.7,
+      "z": -1
+    }
+  ]
+}

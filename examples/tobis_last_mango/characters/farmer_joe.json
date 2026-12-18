@@ -1,0 +1,61 @@
+{
+  "id": "farmer_joe",
+  "name": "Farmer Joe",
+  "role": "patient farmer",
+  "height": 1.72,
+  "build": {
+    "shoulders": 1.12,
+    "limbs": 1.15,
+    "belly": 0.2
+  },
+  "skin": "#d99a6c",
+  "head": {
+    "shape": "oval",
+    "cheeks": 0.3,
+    "blush": 0.8
+  },
+  "eyes": {
+    "iris": "#5a7a3a"
+  },
+  "brows": {
+    "thick": 1.4
+  },
+  "nose": {
+    "type": "round",
+    "size": 1.25
+  },
+  "ears": {
+    "size": 1.15
+  },
+  "hair": {
+    "style": "short",
+    "color": "#b0622a"
+  },
+  "beard": {
+    "style": "full"
+  },
+  "outfit": {
+    "top": {
+      "type": "shirt",
+      "color": "#c8452f",
+      "accent": "#f0dcc0",
+      "pattern": "plaid",
+      "sleeves": "long"
+    },
+    "layer": {
+      "type": "overalls",
+      "color": "#3f5f94",
+      "accent": "#324d7a",
+      "pattern": "denim"
+    },
+    "shoes": {
+      "type": "boots",
+      "color": "#6b4226"
+    }
+  },
+  "accessories": [
+    {
+      "type": "straw_hat"
+    }
+  ]
+}

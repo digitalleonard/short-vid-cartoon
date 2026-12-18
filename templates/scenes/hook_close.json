@@ -1,0 +1,51 @@
+{
+  "id": "hook_close",
+  "title": "",
+  "purpose": "",
+  "visual": "",
+  "words": [
+    0,
+    0
+  ],
+  "environment": "PLACE",
+  "cast": [
+    {
+      "character": "CHARACTER_A",
+      "start": "center",
+      "face": "camera",
+      "emotion": "worried",
+      "actions": [
+        {
+          "do": "look",
+          "target": "thing",
+          "at": 0
+        },
+        {
+          "do": "look",
+          "target": "camera",
+          "at": "end-0.8"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "thing",
+      "prop": "letter",
+      "held_by": "CHARACTER_A"
+    }
+  ],
+  "shots": [
+    {
+      "type": "medium",
+      "on": "CHARACTER_A",
+      "move": "push_in"
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "pop",
+      "at": 0.1
+    }
+  ]
+}

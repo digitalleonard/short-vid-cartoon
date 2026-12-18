@@ -1,0 +1,61 @@
+{
+  "id": "dialogue",
+  "title": "",
+  "purpose": "",
+  "visual": "",
+  "words": [
+    0,
+    0
+  ],
+  "environment": "PLACE",
+  "cast": [
+    {
+      "character": "CHARACTER_A",
+      "start": "left",
+      "face": "CHARACTER_B",
+      "emotion": "happy",
+      "actions": [
+        {
+          "do": "present",
+          "target": "CHARACTER_B",
+          "at": 0.3,
+          "dur": 1.2
+        }
+      ]
+    },
+    {
+      "character": "CHARACTER_B",
+      "start": "right",
+      "face": "CHARACTER_A",
+      "emotion": "confused",
+      "actions": [
+        {
+          "do": "cross_arms",
+          "at": 0.2,
+          "dur": 1.6
+        },
+        {
+          "do": "nod",
+          "at": "end-1",
+          "dur": 0.8
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "type": "full",
+      "on": [
+        "CHARACTER_A",
+        "CHARACTER_B"
+      ],
+      "move": "push_in"
+    },
+    {
+      "type": "over_shoulder",
+      "over": "CHARACTER_A",
+      "on": "CHARACTER_B",
+      "at": 1.6
+    }
+  ]
+}

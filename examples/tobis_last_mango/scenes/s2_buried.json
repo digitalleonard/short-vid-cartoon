@@ -1,0 +1,106 @@
+{
+  "id": "s2_buried",
+  "title": "He buries it",
+  "purpose": "Turn: he does the opposite of what we expect.",
+  "visual": "Tobi walks into the field, kneels and puts the mango in the ground.",
+  "words": [
+    8,
+    15
+  ],
+  "environment": "plot",
+  "transition": {
+    "type": "whip",
+    "dur": 0.35
+  },
+  "cast": [
+    {
+      "character": "tobi",
+      "start": {
+        "x": -0.95,
+        "z": -0.1
+      },
+      "face": "right",
+      "emotion": "determined",
+      "emotions": [
+        {
+          "at": "buried",
+          "emotion": "love"
+        }
+      ],
+      "actions": [
+        {
+          "do": "walk",
+          "to": {
+            "x": -0.3,
+            "z": -0.1
+          },
+          "at": 0
+        },
+        {
+          "do": "kneel",
+          "at": "strange-0.1"
+        },
+        {
+          "do": "put_down",
+          "prop": "mango",
+          "to": {
+            "x": -0.06,
+            "z": 0.0
+          },
+          "at": "he"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "mango",
+      "prop": "mango",
+      "held_by": "tobi",
+      "keys": [
+        {
+          "at": "it+0.15",
+          "dur": 0.35,
+          "scale": 0.02
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "type": "full",
+      "on": "tobi",
+      "move": "track"
+    },
+    {
+      "type": "full",
+      "on": "tobi",
+      "at": "he-0.2",
+      "move": "push_in",
+      "zoom": 1.12,
+      "angle": 20
+    }
+  ],
+  "fx": [
+    {
+      "type": "dust",
+      "at": "it",
+      "on": "mango",
+      "dur": 0.7
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "wind",
+      "at": 0
+    },
+    {
+      "sound": "dig",
+      "at": "he"
+    },
+    {
+      "sound": "pat",
+      "at": "it"
+    }
+  ]
+}

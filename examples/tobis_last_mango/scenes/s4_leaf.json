@@ -1,0 +1,114 @@
+{
+  "id": "s4_leaf",
+  "title": "A tiny leaf",
+  "purpose": "Hope: the first proof.",
+  "visual": "A sprout pops from the soil. Tobi gasps.",
+  "words": [
+    26,
+    32
+  ],
+  "environment": "plot",
+  "light": "golden",
+  "transition": {
+    "type": "crossfade",
+    "dur": 0.4
+  },
+  "cast": [
+    {
+      "character": "tobi",
+      "start": {
+        "x": -0.35,
+        "z": -0.1
+      },
+      "face": {
+        "x": 0.1,
+        "z": 0.35
+      },
+      "emotion": "tired",
+      "emotions": [
+        {
+          "at": "tiny",
+          "emotion": "surprised"
+        },
+        {
+          "at": "leaf",
+          "emotion": "excited"
+        }
+      ],
+      "actions": [
+        {
+          "do": "kneel",
+          "at": 0,
+          "dur": 0.6
+        },
+        {
+          "do": "look",
+          "target": "sprout",
+          "at": 0
+        },
+        {
+          "do": "gasp",
+          "at": "green",
+          "dur": 1.1
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "sprout",
+      "prop": "seedling",
+      "x": -0.02,
+      "z": 0.25,
+      "scale": 0.05,
+      "keys": [
+        {
+          "at": "tiny-0.2",
+          "dur": 0.7,
+          "scale": 1.25
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "type": "full",
+      "on": [
+        "tobi",
+        "sprout"
+      ],
+      "move": "push_in",
+      "zoom": 0.85
+    },
+    {
+      "type": "medium",
+      "on": "tobi",
+      "at": "green",
+      "move": "push_in",
+      "angle": 15,
+      "zoom": 0.92
+    }
+  ],
+  "fx": [
+    {
+      "type": "sparkle",
+      "at": "tiny",
+      "on": "sprout",
+      "dur": 1.6
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "grow",
+      "at": "tiny-0.2"
+    },
+    {
+      "sound": "gasp",
+      "at": "green"
+    },
+    {
+      "sound": "chime",
+      "at": "leaf"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "night_city",
+  "preset": "city",
+  "light": "night",
+  "seed": 8,
+  "extras": [
+    {
+      "prop": "bench",
+      "x": -1.6,
+      "z": -0.8
+    }
+  ]
+}

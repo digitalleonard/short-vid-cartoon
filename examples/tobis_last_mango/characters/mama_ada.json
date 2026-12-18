@@ -1,0 +1,60 @@
+{
+  "id": "mama_ada",
+  "name": "Mama Ada",
+  "role": "warm market trader",
+  "height": 1.56,
+  "build": {
+    "belly": 0.7,
+    "limbs": 1.12
+  },
+  "skin": "#70412a",
+  "head": {
+    "shape": "round",
+    "cheeks": 1,
+    "blush": 0.4
+  },
+  "eyes": {
+    "iris": "#3b2212",
+    "lashes": true
+  },
+  "brows": {
+    "thick": 0.7
+  },
+  "nose": {
+    "type": "wide"
+  },
+  "lips": {
+    "color": "#a8323c",
+    "full": 1.2
+  },
+  "hair": {
+    "style": "short",
+    "color": "#1f1512"
+  },
+  "outfit": {
+    "top": {
+      "type": "robe",
+      "color": "#1f7f86",
+      "accent": "#f3b43a",
+      "pattern": "print",
+      "sleeves": "long"
+    },
+    "shoes": {
+      "type": "sandals",
+      "color": "#8a4a22"
+    }
+  },
+  "accessories": [
+    {
+      "type": "headwrap",
+      "color": "#c8402e"
+    },
+    {
+      "type": "earrings"
+    },
+    {
+      "type": "necklace",
+      "color": "#f2b92e"
+    }
+  ]
+}

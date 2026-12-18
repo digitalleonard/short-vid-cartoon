@@ -1,0 +1,136 @@
+{
+  "id": "s7_last_again",
+  "title": "Her last mango",
+  "purpose": "Ending that loops: the choice is hers now.",
+  "visual": "Ife holds up one mango. Tobi smiles down. She looks at it the way he did in the first shot.",
+  "words": [
+    49,
+    66
+  ],
+  "environment": "village",
+  "light": "dusk",
+  "transition": {
+    "type": "crossfade",
+    "dur": 0.5
+  },
+  "cast": [
+    {
+      "character": "tobi_grown",
+      "start": "right",
+      "face": "ife",
+      "emotion": "happy",
+      "emotions": [
+        {
+          "at": "or",
+          "emotion": "smug"
+        }
+      ],
+      "actions": [
+        {
+          "do": "look",
+          "target": "ife",
+          "at": 0
+        },
+        {
+          "do": "think",
+          "at": "hungry",
+          "dur": 1.8
+        },
+        {
+          "do": "present",
+          "target": "mango",
+          "at": "or-0.1",
+          "dur": 1.2
+        }
+      ]
+    },
+    {
+      "character": "ife",
+      "start": "left",
+      "face": "tobi_grown",
+      "emotion": "sad",
+      "emotions": [
+        {
+          "at": "should",
+          "emotion": "worried"
+        },
+        {
+          "at": "or",
+          "emotion": "thinking"
+        },
+        {
+          "at": "plant",
+          "emotion": "surprised"
+        }
+      ],
+      "actions": [
+        {
+          "do": "look",
+          "target": "mango",
+          "at": 0
+        },
+        {
+          "do": "look",
+          "target": "tobi_grown",
+          "at": "held"
+        },
+        {
+          "do": "look",
+          "target": "mango",
+          "at": "or"
+        },
+        {
+          "do": "turn",
+          "to": "camera",
+          "at": "plant-0.2"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "mango",
+      "prop": "mango",
+      "held_by": "ife"
+    }
+  ],
+  "shots": [
+    {
+      "type": "full",
+      "on": [
+        "ife",
+        "tobi_grown"
+      ],
+      "move": "push_in"
+    },
+    {
+      "type": "medium",
+      "on": "ife",
+      "at": "held",
+      "move": "push_in",
+      "angle": 42
+    },
+    {
+      "type": "over_shoulder",
+      "over": "ife",
+      "on": "tobi_grown",
+      "at": "or-0.15"
+    },
+    {
+      "type": "medium",
+      "on": "ife",
+      "at": "it#2-0.05",
+      "move": "push_in"
+    }
+  ],
+  "sfx": [
+    {
+      "sound": "crickets",
+      "at": 0
+    },
+    {
+      "sound": "sparkle",
+      "at": "plant"
+    }
+  ]
+}
