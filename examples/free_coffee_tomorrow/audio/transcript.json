@@ -1,0 +1,555 @@
+{
+ "language": "en",
+ "model": "small",
+ "uncertain": [],
+ "mismatches": [],
+ "missing_words": [],
+ "words": [
+  {
+   "w": "This",
+   "start": 0.0,
+   "end": 0.32,
+   "conf": 0.853,
+   "ok": true
+  },
+  {
+   "w": "cafe",
+   "start": 0.32,
+   "end": 0.62,
+   "conf": 0.664,
+   "ok": true
+  },
+  {
+   "w": "owner",
+   "start": 0.62,
+   "end": 0.96,
+   "conf": 0.996,
+   "ok": true
+  },
+  {
+   "w": "promised",
+   "start": 0.96,
+   "end": 1.46,
+   "conf": 0.994,
+   "ok": true
+  },
+  {
+   "w": "free",
+   "start": 1.46,
+   "end": 1.76,
+   "conf": 0.994,
+   "ok": true
+  },
+  {
+   "w": "coffee",
+   "start": 1.76,
+   "end": 2.12,
+   "conf": 0.998,
+   "ok": true
+  },
+  {
+   "w": "every",
+   "start": 2.12,
+   "end": 2.42,
+   "conf": 0.998,
+   "ok": true
+  },
+  {
+   "w": "single",
+   "start": 2.42,
+   "end": 2.78,
+   "conf": 0.999,
+   "ok": true
+  },
+  {
+   "w": "day.",
+   "start": 2.78,
+   "end": 3.14,
+   "conf": 1.0,
+   "ok": true
+  },
+  {
+   "w": "And",
+   "start": 3.42,
+   "end": 3.58,
+   "conf": 0.876,
+   "ok": true
+  },
+  {
+   "w": "he",
+   "start": 3.58,
+   "end": 3.72,
+   "conf": 0.996,
+   "ok": true
+  },
+  {
+   "w": "never",
+   "start": 3.72,
+   "end": 3.98,
+   "conf": 1.0,
+   "ok": true
+  },
+  {
+   "w": "gave",
+   "start": 3.98,
+   "end": 4.22,
+   "conf": 0.999,
+   "ok": true
+  },
+  {
+   "w": "away",
+   "start": 4.22,
+   "end": 4.44,
+   "conf": 0.998,
+   "ok": true
+  },
+  {
+   "w": "one",
+   "start": 4.44,
+   "end": 4.78,
+   "conf": 0.955,
+   "ok": true
+  },
+  {
+   "w": "cup.",
+   "start": 4.78,
+   "end": 5.1,
+   "conf": 0.997,
+   "ok": true
+  },
+  {
+   "w": "His",
+   "start": 5.7,
+   "end": 5.84,
+   "conf": 0.986,
+   "ok": true
+  },
+  {
+   "w": "sign",
+   "start": 5.84,
+   "end": 6.14,
+   "conf": 0.929,
+   "ok": true
+  },
+  {
+   "w": "said,",
+   "start": 6.14,
+   "end": 6.5,
+   "conf": 0.999,
+   "ok": true
+  },
+  {
+   "w": "free",
+   "start": 6.84,
+   "end": 7.04,
+   "conf": 0.06,
+   "ok": true
+  },
+  {
+   "w": "coffee",
+   "start": 7.04,
+   "end": 7.38,
+   "conf": 0.997,
+   "ok": true
+  },
+  {
+   "w": "tomorrow.",
+   "start": 7.38,
+   "end": 7.9,
+   "conf": 0.496,
+   "ok": true
+  },
+  {
+   "w": "So",
+   "start": 8.44,
+   "end": 8.74,
+   "conf": 0.971,
+   "ok": true
+  },
+  {
+   "w": "a",
+   "start": 8.74,
+   "end": 8.92,
+   "conf": 0.973,
+   "ok": true
+  },
+  {
+   "w": "man",
+   "start": 8.92,
+   "end": 9.06,
+   "conf": 0.999,
+   "ok": true
+  },
+  {
+   "w": "came",
+   "start": 9.06,
+   "end": 9.32,
+   "conf": 1.0,
+   "ok": true
+  },
+  {
+   "w": "back",
+   "start": 9.32,
+   "end": 9.6,
+   "conf": 1.0,
+   "ok": true
+  },
+  {
+   "w": "the",
+   "start": 9.6,
+   "end": 9.76,
+   "conf": 0.998,
+   "ok": true
+  },
+  {
+   "w": "next",
+   "start": 9.76,
+   "end": 10.02,
+   "conf": 0.999,
+   "ok": true
+  },
+  {
+   "w": "day.",
+   "start": 10.02,
+   "end": 10.36,
+   "conf": 0.998,
+   "ok": true
+  },
+  {
+   "w": "The",
+   "start": 10.7,
+   "end": 10.8,
+   "conf": 0.985,
+   "ok": true
+  },
+  {
+   "w": "sign",
+   "start": 10.8,
+   "end": 11.08,
+   "conf": 0.982,
+   "ok": true
+  },
+  {
+   "w": "still",
+   "start": 11.08,
+   "end": 11.34,
+   "conf": 0.997,
+   "ok": true
+  },
+  {
+   "w": "said",
+   "start": 11.34,
+   "end": 11.64,
+   "conf": 0.998,
+   "ok": true
+  },
+  {
+   "w": "tomorrow.",
+   "start": 11.64,
+   "end": 12.1,
+   "conf": 0.529,
+   "ok": true
+  },
+  {
+   "w": "He",
+   "start": 12.68,
+   "end": 12.8,
+   "conf": 0.987,
+   "ok": true
+  },
+  {
+   "w": "felt",
+   "start": 12.8,
+   "end": 13.04,
+   "conf": 0.997,
+   "ok": true
+  },
+  {
+   "w": "silly,",
+   "start": 13.04,
+   "end": 13.38,
+   "conf": 0.991,
+   "ok": true
+  },
+  {
+   "w": "so",
+   "start": 13.66,
+   "end": 13.88,
+   "conf": 0.993,
+   "ok": true
+  },
+  {
+   "w": "he",
+   "start": 13.88,
+   "end": 14.06,
+   "conf": 0.999,
+   "ok": true
+  },
+  {
+   "w": "bought",
+   "start": 14.06,
+   "end": 14.28,
+   "conf": 0.996,
+   "ok": true
+  },
+  {
+   "w": "a",
+   "start": 14.28,
+   "end": 14.38,
+   "conf": 0.996,
+   "ok": true
+  },
+  {
+   "w": "coffee",
+   "start": 14.38,
+   "end": 14.68,
+   "conf": 0.997,
+   "ok": true
+  },
+  {
+   "w": "anyway.",
+   "start": 14.68,
+   "end": 15.04,
+   "conf": 0.973,
+   "ok": true
+  },
+  {
+   "w": "He",
+   "start": 15.76,
+   "end": 15.9,
+   "conf": 0.985,
+   "ok": true
+  },
+  {
+   "w": "came",
+   "start": 15.9,
+   "end": 16.14,
+   "conf": 1.0,
+   "ok": true
+  },
+  {
+   "w": "back",
+   "start": 16.14,
+   "end": 16.36,
+   "conf": 1.0,
+   "ok": true
+  },
+  {
+   "w": "again.",
+   "start": 16.36,
+   "end": 16.78,
+   "conf": 0.997,
+   "ok": true
+  },
+  {
+   "w": "And",
+   "start": 17.1,
+   "end": 17.26,
+   "conf": 0.834,
+   "ok": true
+  },
+  {
+   "w": "again.",
+   "start": 17.26,
+   "end": 17.54,
+   "conf": 0.994,
+   "ok": true
+  },
+  {
+   "w": "And",
+   "start": 17.92,
+   "end": 18.06,
+   "conf": 0.975,
+   "ok": true
+  },
+  {
+   "w": "again.",
+   "start": 18.06,
+   "end": 18.36,
+   "conf": 0.998,
+   "ok": true
+  },
+  {
+   "w": "One",
+   "start": 18.94,
+   "end": 19.16,
+   "conf": 0.965,
+   "ok": true
+  },
+  {
+   "w": "year",
+   "start": 19.16,
+   "end": 19.38,
+   "conf": 0.999,
+   "ok": true
+  },
+  {
+   "w": "later,",
+   "start": 19.38,
+   "end": 19.66,
+   "conf": 0.999,
+   "ok": true
+  },
+  {
+   "w": "he",
+   "start": 19.98,
+   "end": 20.1,
+   "conf": 0.992,
+   "ok": true
+  },
+  {
+   "w": "had",
+   "start": 20.1,
+   "end": 20.28,
+   "conf": 1.0,
+   "ok": true
+  },
+  {
+   "w": "paid",
+   "start": 20.28,
+   "end": 20.52,
+   "conf": 0.999,
+   "ok": true
+  },
+  {
+   "w": "for",
+   "start": 20.52,
+   "end": 20.72,
+   "conf": 0.998,
+   "ok": true
+  },
+  {
+   "w": "three",
+   "start": 20.72,
+   "end": 20.94,
+   "conf": 0.005,
+   "ok": true
+  },
+  {
+   "w": "hundred",
+   "start": 20.94,
+   "end": 21.28,
+   "conf": 0.988,
+   "ok": true
+  },
+  {
+   "w": "coffees.",
+   "start": 21.28,
+   "end": 21.94,
+   "conf": 0.993,
+   "ok": true
+  },
+  {
+   "w": "So",
+   "start": 22.5,
+   "end": 22.74,
+   "conf": 0.989,
+   "ok": true
+  },
+  {
+   "w": "he",
+   "start": 22.74,
+   "end": 22.9,
+   "conf": 0.997,
+   "ok": true
+  },
+  {
+   "w": "opened",
+   "start": 22.9,
+   "end": 23.14,
+   "conf": 0.999,
+   "ok": true
+  },
+  {
+   "w": "his",
+   "start": 23.14,
+   "end": 23.38,
+   "conf": 0.998,
+   "ok": true
+  },
+  {
+   "w": "own",
+   "start": 23.38,
+   "end": 23.58,
+   "conf": 0.999,
+   "ok": true
+  },
+  {
+   "w": "cafe,",
+   "start": 23.58,
+   "end": 23.94,
+   "conf": 0.946,
+   "ok": true
+  },
+  {
+   "w": "right",
+   "start": 24.4,
+   "end": 24.62,
+   "conf": 0.995,
+   "ok": true
+  },
+  {
+   "w": "across",
+   "start": 24.62,
+   "end": 24.94,
+   "conf": 0.999,
+   "ok": true
+  },
+  {
+   "w": "the",
+   "start": 24.94,
+   "end": 25.24,
+   "conf": 0.313,
+   "ok": true
+  },
+  {
+   "w": "street.",
+   "start": 25.24,
+   "end": 25.56,
+   "conf": 0.994,
+   "ok": true
+  },
+  {
+   "w": "His",
+   "start": 26.18,
+   "end": 26.32,
+   "conf": 0.988,
+   "ok": true
+  },
+  {
+   "w": "sign",
+   "start": 26.32,
+   "end": 26.64,
+   "conf": 0.986,
+   "ok": true
+  },
+  {
+   "w": "said,",
+   "start": 26.64,
+   "end": 26.98,
+   "conf": 0.997,
+   "ok": true
+  },
+  {
+   "w": "free",
+   "start": 27.3,
+   "end": 27.52,
+   "conf": 0.741,
+   "ok": true
+  },
+  {
+   "w": "coffee",
+   "start": 27.52,
+   "end": 27.86,
+   "conf": 0.996,
+   "ok": true
+  },
+  {
+   "w": "yesterday.",
+   "start": 27.86,
+   "end": 28.32,
+   "conf": 0.552,
+   "ok": true
+  }
+ ]
+}

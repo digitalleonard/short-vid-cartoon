@@ -1,0 +1,22 @@
+{
+  "id": "free_coffee_tomorrow",
+  "title": "Free coffee tomorrow",
+  "style": "white_face",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seed": 7,
+  "captions": "word",
+  "scenes": [],
+  "dialogue": [],
+  "music": {
+    "mood": "playful",
+    "gain_db": 0
+  },
+  "approvals": {},
+  "audio": {
+    "voice": "voice.wav",
+    "placeholder": true,
+    "original": "placeholder.wav"
+  }
+}

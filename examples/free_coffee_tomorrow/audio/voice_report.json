@@ -1,0 +1,46 @@
+{
+ "source": "placeholder.wav",
+ "duration": 29.107,
+ "input_lufs": -13.6,
+ "output_lufs": -16.0,
+ "true_peak_db": -3.9,
+ "noise_floor_db": -120.0,
+ "speech_to_noise_db": 107.3,
+ "clipped_share": 0.0,
+ "pauses": [
+  [
+   5.18,
+   5.72
+  ],
+  [
+   8.04,
+   8.52
+  ],
+  [
+   12.23,
+   12.71
+  ],
+  [
+   15.34,
+   15.81
+  ],
+  [
+   18.52,
+   19.0
+  ],
+  [
+   22.06,
+   22.56
+  ],
+  [
+   25.68,
+   26.22
+  ],
+  [
+   28.63,
+   29.1
+  ]
+ ],
+ "notes": [],
+ "timing_changed": false
+}

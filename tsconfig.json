@@ -10,5 +10,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["kit", "examples", "checkers", "shorts"]
+  "include": ["kit", "examples", "checkers", "shorts", "templates/white_face"]
 }

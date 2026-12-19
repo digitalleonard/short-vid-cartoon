@@ -25,6 +25,13 @@ script.md + recording                     project.json, characters, environments
 | `kit/scene` | file format, compiler, stage, effects |
 | `kit/video` | Remotion compositions, post-processing, captions |
 | `kit/legacy` | the original kit, untouched apart from imports |
+| `kit/whiteface` | the white-faced style: people, places, props, staging, renderer and its checks, on top of `kit/legacy` |
+
+## The white-faced style
+
+A project with `"style": "white_face"` keeps its film as code in `film/`. `kit/whiteface/node.ts` runs that code in Node and writes the same `checks/timeline.json`, so the mixer and the video checks are shared. `kit/whiteface/Film.tsx` draws it. Both call the same `shots` function with the same word clock.
+
+New hat or outfit: `kit/whiteface/people.ts`. New stock place: `places.ts`. New prop: `props.ts`.
 
 ## Extending it
 

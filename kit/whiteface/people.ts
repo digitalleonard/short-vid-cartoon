@@ -1,0 +1,40 @@
+// WHITE-FACED STYLE · people. Everyone shares the same simple white face; hair, hat and clothes say who is who.
+import * as THREE from "three";
+import type { Style3 } from "../legacy/character/build";
+import type { Joints, Pose3, V3 } from "../legacy/character/skeleton";
+import { INK, inkMat, paintMat } from "../legacy/character/paint";
+export const HATS = ["cone", "pith", "turban", "cap", "top", "chef", "crown", "beanie"] as const;
+export const OUTFITS = ["suit", "shirt", "tunic", "apron", "stripes", "robe", "plain"] as const;
+export interface Person { style: Style3; hat: (typeof HATS)[number] | null; color: string; band: string }
+export interface Look {
+  outfit?: (typeof OUTFITS)[number]; /** main colour of the clothes */ color?: string; /** tie, sash, buttons or stripes */ accent?: string; trousers?: string;
+  hair?: string | null; /** 0.03 flat to 0.14 big */ hairVolume?: number; ponytail?: boolean; hat?: (typeof HATS)[number]; hatColor?: string; hatBand?: string;
+  /** 0.85 slim to 1.3 round */ width?: number; /** 0.8 short to 1.15 tall */ size?: number; mustache?: boolean; skin?: string;
+}
+const one = <X extends string>(v: X | undefined, all: readonly X[], what: string) => { if (v && !all.includes(v)) throw new Error(`${what} "${v}" does not exist. Known: ${all.join(", ")}`); };
+export function person(o: Look = {}): Person {
+  one(o.outfit, OUTFITS, "outfit"); one(o.hat, HATS, "hat");
+  const c = o.color ?? "#3B6FB5", a = o.accent ?? "#F2B92E", t = o.trousers ?? "#33304A", white = "#FFF8EC", legs = { t: "band" as const, s0: 0, s1: 0.2, color: t }, buttons = { t: "buttons" as const, ang: 0, s0: 0.5, s1: 0.86, n: 3, r: 0.028, color: a };
+  const clothes: Record<string, Style3["clothes"]> = {
+    suit: [{ t: "plain", color: white }, { t: "panel", s0: 0.44, s1: 1, a: 0.1, color: a }, { t: "open", s0: 0.4, s1: 1.04, a0: 0.04, a1: 0.42, inner: "transparent" }, legs], shirt: [{ t: "plain", color: c }, legs, { t: "band", s0: 0.2, s1: 0.26, color: "#4A3028" }, { t: "band", s0: 0.95, s1: 1.04, color: white }, buttons],
+    tunic: [{ t: "plain", color: c }, legs, { t: "band", s0: 0.36, s1: 0.45, color: a }, { t: "band", s0: 0.94, s1: 1.04, color: a }], apron: [{ t: "plain", color: c }, legs, { t: "panel", s0: 0.08, s1: 0.8, a: 0.62, color: white }, { t: "band", s0: 0.48, s1: 0.53, color: a }],
+    stripes: [{ t: "stripes", a: c, b: white }, legs], robe: [{ t: "plain", color: c }, { t: "band", s0: 0, s1: 0.08, color: a }, { t: "band", s0: 0.48, s1: 0.56, color: a }, { t: "band", s0: 0.94, s1: 1.04, color: a }], plain: [{ t: "plain", color: c }, legs] };
+  // a suit is a coloured jacket with a shirt and tie showing down the middle
+  clothes.suit = [{ t: "plain", color: c }, { t: "panel", s0: 0.46, s1: 1.04, a: 0.3, color: white }, { t: "panel", s0: 0.5, s1: 0.96, a: 0.085, color: a }, legs, { t: "buttons", ang: 0, s0: 0.3, s1: 0.4, n: 2, r: 0.026, color: a }];
+  return { hat: o.hat ?? null, color: o.hatColor ?? "#FFF3D6", band: o.hatBand ?? a, style: { stripeA: c, stripeB: white, bandana: c, dots: white, skin: o.skin ?? "#FFF6EA", skinShade: [0.86, 0.82, 0.95], hat: null, width: o.width ?? 1, size: o.size, hair: o.hair === null ? undefined : { color: o.hair ?? "#4A3028", theta: 1.04, amp: 0.06, spikes: 8, vol: o.hairVolume ?? 0.05 }, ponytail: o.ponytail ? { color: o.hair ?? "#4A3028", band: a } : undefined, mark: o.mustache ? { t: "mustache" } : undefined, clothes: clothes[o.outfit ?? "shirt"] } };
+}
+const once = new Map<string, any>(), memo = <X,>(k: string, f: () => X): X => { if (!once.has(k)) once.set(k, f()); return once.get(k); };
+export function addHat(g: THREE.Group, p: Pose3, who: Person, light: V3) {
+  if (!who.hat) return; const jt = g.userData.joints as Joints, q = new THREE.Group(), H = new THREE.Group(), mat = (c: string) => memo("m" + c, () => paintMat({ color: c, shade: [0.62, 0.58, 0.76], rim: 0.14, sheen: 0.5, paint: 1, light, side: THREE.DoubleSide })), ink = memo("ink", () => inkMat(INK, THREE.BackSide));
+  const put = (k: string, f: () => THREE.BufferGeometry, c: string, at: V3, s: V3 = [1, 1, 1], o = 0.04, rot: V3 = [0, 0, 0]) => { const geo = memo(k, () => { const q = f(); q.computeBoundingBox(); return q; }), b = geo.boundingBox!.getSize(new THREE.Vector3()), a = new THREE.Mesh(geo, mat(c)); a.position.set(...at); a.scale.set(...s); a.rotation.set(...rot); H.add(a); if (o) { const e = new THREE.Mesh(geo, ink); e.position.copy(a.position); e.rotation.copy(a.rotation); e.scale.set(s[0] + (2 * o) / b.x, s[1] + (2 * o) / b.y, s[2] + (2 * o) / b.z); H.add(e); } };
+  const dome = () => new THREE.SphereGeometry(0.6, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), C = who.color, B = who.band, cyl = (a: number, b: number, h: number, open = false) => () => new THREE.CylinderGeometry(a, b, h, 48, 1, open);
+  if (who.hat === "cone") { put("cone", cyl(0.03, 0.98, 0.62), C, [0, 0.62, -0.02], [1, 1, 1], 0.045, [-0.14, 0, 0]); for (const [i, u] of [0.28, 0.55, 0.8].entries()) put("ring" + i, () => new THREE.TorusGeometry(0.98 - 0.95 * u, 0.014, 8, 48).rotateX(Math.PI / 2).translate(0, -0.31 + 0.62 * u, 0), B, [0, 0.62, -0.02], [1.01, 1, 1.01], 0, [-0.14, 0, 0]); }
+  if (who.hat === "pith") { const r: V3 = [-0.1, 0, 0]; put("dome", dome, C, [0, 0.3, -0.02], [1, 0.95, 1.06], 0.04, r); put("brim", cyl(0.6, 0.86, 0.14), C, [0, 0.31, 0.02], [1, 1, 1.1], 0.04, r); put("hb", cyl(0.6, 0.615, 0.11, true), B, [0, 0.44, -0.02], [1, 1, 1.06], 0.012, r); put("knob", () => new THREE.SphereGeometry(0.08, 16, 12), C, [0, 0.9, -0.08], [1, 0.8, 1], 0.03); }
+  if (who.hat === "turban") { const r: V3 = [-0.42, 0, 0]; put("tu", () => new THREE.TorusGeometry(0.46, 0.15, 18, 48).rotateX(Math.PI / 2), C, [0, 0.36, -0.06], [1, 1, 1], 0.04, r); put("tb", () => new THREE.TorusGeometry(0.46, 0.155, 8, 48, 0.16).rotateX(Math.PI / 2).rotateY(-Math.PI / 2 + 0.55), B, [0, 0.36, -0.06], [1.01, 1.01, 1.01], 0.01, r); }
+  if (who.hat === "cap") { const r: V3 = [-0.12, 0, 0]; put("dome", dome, C, [0, 0.26, -0.03], [0.93, 0.8, 0.98], 0.035, r); put("peak", cyl(0.42, 0.44, 0.06), B, [0, 0.31, 0.5], [1, 1, 0.8], 0.035, [0.06, 0, 0]); put("btn", () => new THREE.SphereGeometry(0.05, 12, 8), B, [0, 0.75, -0.09], [1, 0.7, 1], 0.025); }
+  if (who.hat === "top") { const r: V3 = [-0.12, 0, 0]; put("topb", cyl(0.78, 0.78, 0.07), C, [0, 0.36, 0], [1, 1, 1.02], 0.035, r); put("topc", cyl(0.53, 0.48, 0.68), C, [0, 0.72, -0.045], [1, 1, 1], 0.04, r); put("topr", cyl(0.495, 0.49, 0.15, true), B, [0, 0.47, -0.015], [1.01, 1, 1.01], 0.01, r); }
+  if (who.hat === "chef") { const r: V3 = [-0.12, 0, 0]; put("chb", cyl(0.5, 0.48, 0.34), C, [0, 0.5, -0.03], [1, 1, 1], 0.035, r); for (const [i, a] of [0, 1.26, 2.51, 3.77, 5.03].entries()) put("chp", () => new THREE.SphereGeometry(0.31, 24, 16), C, [Math.cos(a) * 0.3, 0.84 + (i % 2) * 0.03, Math.sin(a) * 0.28 - 0.08], [1, 0.85, 1], 0.035); put("chp", () => new THREE.SphereGeometry(0.31, 24, 16), C, [0, 0.97, -0.08], [1.15, 0.8, 1.15], 0.035); }
+  if (who.hat === "crown") { const r: V3 = [-0.12, 0, 0]; put("crb", cyl(0.52, 0.5, 0.2, true), C, [0, 0.42, -0.03], [1, 1, 1], 0.035, r); for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; put("crs", () => new THREE.ConeGeometry(0.14, 0.28, 4), C, [Math.sin(a) * 0.5, 0.63 - Math.cos(a) * 0.06, Math.cos(a) * 0.5 - 0.05], [1, 1, 0.5], 0.03, [0, a, 0]); put("crj", () => new THREE.SphereGeometry(0.06, 12, 8), B, [Math.sin(a) * 0.5, 0.79 - Math.cos(a) * 0.06, Math.cos(a) * 0.5 - 0.06], [1, 1, 1], 0.02); } }
+  if (who.hat === "beanie") { const r: V3 = [-0.2, 0, 0]; put("dome", dome, C, [0, 0.31, -0.04], [0.86, 0.95, 0.9], 0.035, r); put("bnb", () => new THREE.TorusGeometry(0.49, 0.08, 14, 48).rotateX(Math.PI / 2), B, [0, 0.35, -0.04], [1, 1, 1.03], 0.03, r); put("bnp", () => new THREE.SphereGeometry(0.14, 16, 12), B, [0, 0.88, -0.15], [1, 0.9, 1], 0.03); }
+  q.position.copy(jt.head); q.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), jt.headAxis.clone().normalize()); H.rotation.y = p.head?.turn ?? p.turn; q.add(H); g.add(q);
+}

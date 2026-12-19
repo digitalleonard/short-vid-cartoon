@@ -36,8 +36,8 @@ End with: "Reply with 1, 2 or 3." Then stop and wait.
 4. **The recording is the clock.** Never cut, stretch, reorder or reword a voiceover. Scenes get their length from the words.
 5. **Report only what ran.** Say a check passed only if you ran it and it printed PASS. Say a video exists only after `render` finished. If something fails and you cannot fix it, say what, why, and what the user can do.
 6. **No voice? Say so.** This kit does not create voices. Ask for an MP3 or WAV. `voice --placeholder` is a rough computer voice on a Mac for timing previews: offer it as that, and label the result a placeholder.
-7. **Original characters only.** No copyrighted characters, no likeness of real people.
-8. **Characters are people.** The kit models humans of any age and look; chickens and cows exist only as scenery. If the topic has an animal, robot or object as its hero, say so before giving ideas and offer a human version (a lion who fears the dark becomes a night guard who does), or an animal as a silent background gag.
+7. **Original characters only.** No copyrighted characters, no likeness of real people. Do not give people a nationality, local names or local dress the user did not ask for.
+8. **Characters are people.** Both looks model humans. In the classic look chickens and cows exist only as scenery; in the white-faced look you can build simple animals as props. If the topic has an animal, robot or object as its hero, say so before giving ideas and offer a human version (a lion who fears the dark becomes a night guard who does), or an animal as a silent background gag.
 9. Speak plainly. Talk about the story and the picture, not files and code, unless asked.
 
 ## Finding the studio (do this after the menu is answered)
@@ -52,6 +52,22 @@ Then run `node scripts/svc.mjs doctor`. If something is missing, run `npm run se
 
 All commands below are `node scripts/svc.mjs <command>`. `help` lists them; `catalog` lists every place, prop, action, emotion, light and effect. Use only names that `catalog` prints.
 
+## The two looks
+
+Ask exactly this and wait:
+
+```
+Which look would you like?
+
+LOOK 1: CLASSIC 3D
+People with detailed faces, hair and hands, and 20 ready-made places.
+
+LOOK 2: WHITE-FACED
+Simple round white faces, stick arms and legs, ink outlines. Best for fast, funny or true stories.
+```
+
+The look is fixed for the project: `style` in `project.json`. For look 2, read [white-faced style](references/white_face_style.md) before planning any picture. It replaces the character, environment, animation and camera pages, and the storyboard is written as `film/shots.ts`. Everything else in this file stays the same, checkpoints included.
+
 ## Option 1: a new script
 
 Read [scriptwriting](references/scriptwriting.md) first. One message per step:
@@ -59,7 +75,8 @@ Read [scriptwriting](references/scriptwriting.md) first. One message per step:
 1. Ask: **What topic or idea would you like the cartoon to be about?**
 2. Ask: **How long should it be?** 20 to 30 seconds, 45 seconds, 60 seconds, or a custom length.
 3. If the topic does not already settle it, ask which **storytelling approach**: funny, emotional, lesson with a twist, mystery, or surprise me.
-4. Give **10 original ideas**, numbered 1 to 10. Every idea must have all five labelled lines, then ask which one, or what to mix:
+4. Ask which **look**, unless the user already said (see *The two looks*).
+5. Give **10 original ideas**, numbered 1 to 10. Every idea must have all five labelled lines, then ask which one, or what to mix:
 
    ```
    **1. Title**
@@ -68,17 +85,17 @@ Read [scriptwriting](references/scriptwriting.md) first. One message per step:
    **Central character:** who they are and what they want
    **Visual opportunity:** the one image people will remember
    ```
-5. Create the project with `new <name> --title "..."`. Record the choice in `idea.md`, then `approve <name> idea`.
-6. Write the **complete voiceover script** into `script.md`, sized to the length. Show all of it with its word count and estimated time. Ask: approve or change? On yes: `approve <name> script`.
-7. Give the production pack: character descriptions, places, scene breakdown, storyboard, camera and animation notes, timing plan. Build it as files ([storyboarding](references/storyboarding.md)), run `storyboard <name>`, and show a readable summary. Say that times are estimates until the recording arrives.
-8. Ask for the **voiceover recording** (MP3 or WAV): "Read the approved script and send me the file or its path." Then go to *Production* from step 1.
+6. Create the project with `new <name> --title "..."`, adding `--style white_face` for the white-faced look. Record the choice in `idea.md`, then `approve <name> idea`.
+7. Write the **complete voiceover script** into `script.md`, sized to the length. Show all of it with its word count and estimated time. Ask: approve or change? On yes: `approve <name> script`.
+8. Give the production pack: character descriptions, places, scene breakdown, storyboard, camera and animation notes, timing plan. Build it as files ([storyboarding](references/storyboarding.md)), run `storyboard <name>`, and show a readable summary. Say that times are estimates until the recording arrives.
+9. Ask for the **voiceover recording** (MP3 or WAV): "Read the approved script and send me the file or its path." Then go to *Production* from step 1.
 
 ## Option 2: the user has audio
 
 Read [audio and lip sync](references/audio_and_lipsync.md) first.
 
 1. Ask: **Please attach the recording or give me its file path (MP3 or WAV).**
-2. Ask for a working title if none is obvious. `new <name>`, then `voice <name> <path>` (add `--lang xx` for other languages).
+2. Ask for a working title if none is obvious, then which **look** (see *The two looks*). `new <name>` (with `--style white_face` if chosen), then `voice <name> <path>` (add `--lang xx` for other languages).
 3. Report in plain words: length, sound quality notes, the full transcription, and every word marked UNSURE. Ask the user to confirm or correct those words. Do not guess. Put corrections in `audio/transcript.json` as they say, or write the corrected text in `script.md` and run `analyze` again.
 4. If several people speak, show who you think says what and ask if it is right.
 5. Plan scenes, characters, places and a visual action for **every** sentence, then go to *Production* from step 2. Skip script approval: the recording is the script.
@@ -119,6 +136,7 @@ Read [workflow](references/workflow.md) for exact commands and file formats.
 | Any command, file format, folder layout | [workflow](references/workflow.md) |
 | Ideas, hooks, word counts | [scriptwriting](references/scriptwriting.md) |
 | Splitting words into scenes and shots | [storyboarding](references/storyboarding.md) |
+| Anything visual in the white-faced look | [white_face_style](references/white_face_style.md) |
 | A new character | [character_design](references/character_design.md) |
 | A place, its props and marks | [environment_design](references/environment_design.md) |
 | Actions, emotions, props in hands | [animation](references/animation.md) |
